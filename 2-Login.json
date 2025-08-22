@@ -1,0 +1,217 @@
+{
+	"info": {
+		"_postman_id": "61433d76-514a-4e1b-9002-b4ae328934e7",
+		"name": "2-Login",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47239246",
+		"_collection_link": "https://dariohenrique93-7406927.postman.co/workspace/treina_postman_av~0ca019ed-39f6-49f2-95a3-90370a81db00/collection/47239246-61433d76-514a-4e1b-9002-b4ae328934e7?action=share&source=collection_link&creator=47239246"
+	},
+	"item": [
+		{
+			"name": "Login sucess",
+			"item": [
+				{
+					"name": "signup-sucess",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"function firstName(){\r",
+									"    let firstName = [\"Mariah\",\"José\",\"Henrique\",\"Poliane\",\"Heloyse\",\"Luiz\",\"Costa\"] ;\r",
+									"\r",
+									"    let randomItem =  firstName[Math.floor(Math.random() * firstName.length)];\r",
+									"\r",
+									"    return randomItem \r",
+									"    // exemplo comentário, sintaxe javaScript \r",
+									"}\r",
+									"    pm.environment.set(\"FirstName\", firstName());\r",
+									"    console.log(firstName())\r",
+									"//-----------------------------------------------------------------------------\r",
+									"    function lastName(){\r",
+									"    let lastName = [\"Alves\",\"Silva\",\"Santos\",\"Oliveira\",\"Van der Linden\",\"Lima\"] ;\r",
+									"\r",
+									"    let randomItem =  lastName[Math.floor(Math.random() * lastName.length)];\r",
+									"\r",
+									"    return randomItem \r",
+									"}\r",
+									"    pm.environment.set(\"LastName\", lastName());\r",
+									"    console.log(lastName())\r",
+									"//--------------------------------------------------------------------------\r",
+									"\r",
+									"pm.environment.set(\"FullName\" , pm.environment.get(\"FirstName\") + \" \" + pm.environment.get(\"LastName\"));\r",
+									"//-----------------------------------------------------------------------------------\r",
+									"\r",
+									"function accessProfile(){\r",
+									"    let accessProfile = [\"Administrativo\",\"Admin\",\"TI\",\"Financeiro\",\"Controladoria\",\"RH\"] ;\r",
+									"\r",
+									"    let randomItem =  accessProfile[Math.floor(Math.random() * accessProfile.length)];\r",
+									"\r",
+									"    return randomItem \r",
+									"}\r",
+									"    pm.environment.set(\"AccessProfile\", accessProfile());\r",
+									"    console.log(accessProfile())\r",
+									"\r",
+									"//---------------------------------------------------------------------------------------\r",
+									"\r",
+									"function providerMail(){\r",
+									"    let providerMail = [\"@outlook.com\",\"@yahoo.com\",\"@uol.com\",\"@gmail.com\",\"@hotmail.com\",\"@cloud.com\"] ;\r",
+									"\r",
+									"    let randomItem =  providerMail[Math.floor(Math.random() * providerMail.length)];\r",
+									"\r",
+									"    return randomItem \r",
+									"}\r",
+									"    pm.environment.set(\"ProviderMail\", providerMail());\r",
+									"  // pm.environment.set(\"E-mail\", pm.environment.get(\"FirstName\") + pm.environment.get(\"ProviderMail\"));\r",
+									"\r",
+									"   pm.environment.set(\"Mail\", pm.environment.get(\"FirstName\")+ \"_\" + pm.variables.replaceIn('{{$guid}}')+ pm.environment.get(\"ProviderMail\"));\r",
+									"    //uso do $guid(hash) para não haver repetição de e-mail\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"   pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Check is token exist\", function(){\r",
+									"   // console.log(JSON.parse(responseBody).token)\r",
+									"   pm.expect(JSON.parse(responseBody).token).to.exist;\r",
+									"})\r",
+									"\r",
+									"pm.test(\"Check is FullName exist\", function(){\r",
+									"      pm.expect(pm.environment.get(\"FullName\")).to.eql(JSON.parse(responseBody).user.FullName);\r",
+									"})\r",
+									"\r",
+									"pm.test(\"Check is mail exist\", function(){\r",
+									"      pm.expect(pm.environment.get(\"Mail\")).to.eql(JSON.parse(responseBody).user.mail);\r",
+									"})\r",
+									"\r",
+									"pm.test(\"Check is accessProfile exist\", function(){\r",
+									"      pm.expect(pm.environment.get(\"AccessProfile\")).to.eql(JSON.parse(responseBody).user.accessProfile);\r",
+									"})\r",
+									"\r",
+									"pm.test(\"Check is accessProfile exist\", function(){\r",
+									"      pm.expect(true).to.eql(JSON.parse(responseBody).user.status);\r",
+									"})"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"fullName\": \"{{FullName}}\",\r\n    \"mail\": \"{{Mail}}\",\r\n    \"password\": \"{{Password}}\",\r\n    \"confirmPassword\": \"{{Password}}\",\r\n    \"accessProfile\": \"{{AccessProfile}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api-docs",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api-docs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login - sucess",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"   pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Check is token exist\", function(){\r",
+									"   // console.log(JSON.parse(responseBody).token)\r",
+									"   pm.expect(JSON.parse(responseBody).token).to.exist;\r",
+									"})\r",
+									"\r",
+									"pm.test(\"Check is FullName exist\", function(){\r",
+									"      pm.expect(pm.environment.get(\"FullName\")).to.eql(JSON.parse(responseBody).user.FullName);\r",
+									"})\r",
+									"\r",
+									"pm.test(\"Check is mail exist\", function(){\r",
+									"      pm.expect(pm.environment.get(\"Mail\")).to.eql(JSON.parse(responseBody).user.mail);\r",
+									"})\r",
+									"\r",
+									"pm.test(\"Check is accessProfile exist\", function(){\r",
+									"      pm.expect(pm.environment.get(\"AccessProfile\")).to.eql(JSON.parse(responseBody).user.accessProfile);\r",
+									"})\r",
+									"\r",
+									"pm.test(\"Check is accessProfile exist\", function(){\r",
+									"      pm.expect(true).to.eql(JSON.parse(responseBody).user.status);\r",
+									"})"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"mail\": \"{{Mail}}\",\r\n    \"password\": \"{{Password}}\"\r\n}    \r\n    ",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/login",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
